@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio Amine KIROUANI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfolio d'Amine KIROUANI, étudiant BTS SIO option SISR en alternance chez BNP Paribas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout : nav blanche collante, hero ardoise centré, sections claires centrées avec grands titres, cartes sombres ardoise pour l'entreprise et le poste. Thème clair volontaire (un seul look). */
+:root {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --fg: #0f172a;
+  --text: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --sky: #0ea5e9;
+  --sky-soft: #e0f2fe;
+  --blue: #2563eb;
+  --blue-soft: #dbeafe;
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --hero-a: #5a6273;
+  --hero-b: #3c4353;
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--white); }
+h1, h2, h3 { color: var(--fg); margin: 0; line-height: 1.2; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--blue); }
+:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.narrow { max-width: 900px; }
+svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- Nav ---------- */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); box-shadow: 0 1px 6px rgba(15,23,42,.05); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 16px; }
+.brand { color: var(--fg); text-decoration: none; font-weight: 500; font-size: 1rem; white-space: nowrap; }
+nav.menu > ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; }
+nav.menu a, nav.menu .drop-btn { display: flex; align-items: center; gap: 4px; padding: 8px 9px; font: 500 .88rem var(--font); color: var(--slate-700); text-decoration: none; background: none; border: 0; cursor: pointer; border-radius: 6px; white-space: nowrap; }
+nav.menu a:hover, nav.menu .drop-btn:hover { color: var(--sky); }
+nav.menu a.active { color: var(--sky); }
+.drop { position: relative; }
+.drop-btn svg { width: 14px; height: 14px; transition: transform .2s; }
+.drop.open .drop-btn svg { transform: rotate(180deg); }
+.drop ul { list-style: none; margin: 0; padding: 6px; position: absolute; top: 100%; left: 0; min-width: 170px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(15,23,42,.12); display: none; }
+.drop.open ul, .drop:hover ul, .drop:focus-within ul { display: block; }
+.drop ul a { padding: 8px 12px; }
+.drop ul a:hover { background: var(--bg); }
+.burger { display: none; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px; cursor: pointer; color: var(--fg); }
+@media (max-width: 1100px) {
+  .burger { display: inline-flex; }
+  nav.menu { position: absolute; top: 100%; left: 0; right: 0; background: var(--white); border-bottom: 1px solid var(--line); box-shadow: 0 10px 20px rgba(15,23,42,.08); padding: 8px max(16px, env(safe-area-inset-right, 0px)) 14px max(16px, env(safe-area-inset-left, 0px)); display: none; max-height: 75vh; overflow-y: auto; }
+  nav.menu.open { display: block; }
+  nav.menu > ul { flex-direction: column; align-items: stretch; gap: 0; }
+  nav.menu a, nav.menu .drop-btn { padding: 11px 6px; font-size: .95rem; width: 100%; }
+  .drop-btn { display: none !important; }
+  .drop ul { display: block; position: static; border: 0; box-shadow: none; padding: 0; min-width: 0; }
+  .drop ul a { padding: 11px 6px; }
+}
+
+/* ---------- Hero ---------- */
+.hero { background: linear-gradient(180deg, var(--hero-a) 0%, var(--hero-b) 100%); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.hero .wrap { padding-block: 130px 140px; text-align: center; }
+.hero h1 { color: #fff; font-size: clamp(2.4rem, 6.5vw, 4.4rem); font-weight: 800; letter-spacing: -.01em; }
+.hero .role { color: #e2e8f0; font-size: clamp(1.15rem, 2.4vw, 1.6rem); margin-top: 14px; }
+.hero .sub { color: #cbd5e1; margin-top: 10px; }
+.hero .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px; }
+.hero .btns a { padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: .95rem; text-decoration: none; color: #fff; transition: transform .2s, filter .2s; }
+.hero .btns a:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.b1 { background: #1e2533; }
+.b2 { background: #3b4a60; }
+.b3 { background: #94a3b8; color: #f8fafc !important; }
+
+/* ---------- Sections ---------- */
+section.block { padding-block: 96px; }
+section.white { background: var(--white); }
+.title { text-align: center; margin-bottom: 48px; }
+.title h2 { font-size: clamp(2rem, 4.6vw, 3.2rem); font-weight: 800; }
+.title p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+.bar { width: 160px; height: 4px; margin: 18px auto 0; background: linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent); position: relative; }
+.bar::after { content: ""; position: absolute; left: 50%; top: 0; width: 32px; height: 4px; margin-left: -16px; border-radius: 2px; background: var(--sky); }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; background: var(--sky-soft); color: #0284c7; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--sky); }
+.pill.blue { background: var(--blue); color: #fff; }
+.pill.blue::before { display: none; }
+.grid { display: grid; gap: 22px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+@media (max-width: 960px) { .g3, .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 620px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } section.block { padding-block: 64px; } }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 2px 10px rgba(15,23,42,.04); min-width: 0; }
+.card.pad { padding: 26px; }
+.ico { width: 42px; height: 42px; border-radius: 10px; background: var(--sky-soft); color: var(--sky); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+
+/* Présentation */
+.avatar { width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 26px; background: linear-gradient(135deg, #1e293b, #475569); border: 4px solid #bae6fd; box-shadow: 0 0 0 6px rgba(14,165,233,.12), 0 0 40px rgba(14,165,233,.45); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 2.6rem; font-weight: 800; letter-spacing: .02em; }
+.p-name { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; margin-bottom: 12px; }
+.p-name span { color: var(--sky); }
+.p-sub { margin-top: 16px; color: var(--slate-400); text-transform: uppercase; letter-spacing: .12em; font-size: .9rem; }
+.idc { padding: 22px; }
+.idc .ico { margin-bottom: 16px; }
+.lab { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--slate-400); margin-bottom: 4px; }
+.val { color: var(--fg); font-weight: 600; }
+.val small { display: block; font-weight: 400; color: var(--muted); font-size: .85rem; margin-top: 2px; }
+.about { margin-top: 30px; padding: 34px; }
+.about h3 { display: flex; align-items: center; gap: 12px; font-size: 1.35rem; margin-bottom: 16px; }
+.about p + p { margin-top: 14px; }
+
+/* Cartes sombres */
+.dark-card { border-radius: 16px; padding: 44px; color: #e2e8f0; box-shadow: 0 20px 40px rgba(15,23,42,.18); }
+.dark-card.slate { background: linear-gradient(135deg, #3c4454, #2f3644); }
+.dark-card.navy { background: linear-gradient(135deg, #2a3446, #111a2c); }
+.dark-card h3 { color: #fff; font-size: clamp(1.4rem, 3vw, 1.9rem); display: flex; align-items: center; gap: 16px; }
+.dark-card .ico { width: 62px; height: 62px; border-radius: 12px; background: rgba(255,255,255,.1); color: #fff; }
+.dark-card .ico svg { width: 28px; height: 28px; }
+.dark-card .lead { margin-top: 22px; font-size: 1.05rem; color: #e2e8f0; }
+.inner { margin-top: 26px; }
+.tile { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 22px; min-width: 0; }
+.tile .h { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 600; margin-bottom: 10px; }
+.tile .h svg { color: #93c5fd; }
+.dark-card.navy .tile .h svg { color: #fff; }
+.tile p { color: #e2e8f0; }
+.tile small { display: block; color: #cbd5e1; font-size: .85rem; margin-top: 2px; }
+.ctx { margin-top: 30px; background: linear-gradient(135deg, #1f2937, #111827); border-radius: 16px; padding: 30px; color: #e2e8f0; }
+.ctx h3 { color: #fff; font-size: 1.2rem; margin-bottom: 10px; }
+@media (max-width: 620px) { .dark-card { padding: 26px; } .dark-card .ico { width: 50px; height: 50px; } }
+
+.mat { margin-top: 30px; padding: 32px; }
+.mat h3 { display: flex; align-items: center; gap: 12px; font-size: 1.4rem; margin-bottom: 22px; }
+.chip { background: var(--bg); border-radius: 8px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; color: var(--slate-700); }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--slate-700); flex: none; }
+
+/* Missions */
+.mcard .mh { display: flex; align-items: center; gap: 14px; padding: 22px 24px; border-bottom: 1px solid var(--line); }
+.mcard .mh h3 { font-size: 1.05rem; }
+.mcard .mh p { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+.mcard .mb { padding: 22px 24px; }
+ul.check { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+ul.check li { display: flex; gap: 12px; color: var(--fg); font-weight: 500; font-size: .95rem; }
+ul.check li::before { content: ""; flex: none; width: 14px; height: 9px; margin-top: 6px; border-left: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(-45deg); }
+.mb .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 36px; }
+@media (max-width: 720px) { .mb .cols { grid-template-columns: 1fr; } }
+.info { margin-top: 20px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; font-size: .9rem; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+
+/* E5 */
+.e5 { max-width: 680px; margin: 0 auto; padding: 48px 40px; text-align: center; background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; border-radius: 18px; box-shadow: 0 10px 30px rgba(37,99,235,.08); }
+.e5 .big { width: 80px; height: 80px; border-radius: 16px; background: #3b82f6; color: #fff; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+.e5 .big svg { width: 38px; height: 38px; }
+.e5 h3 { font-size: 1.5rem; margin-bottom: 10px; }
+.e5 p { color: var(--slate-600); }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; margin-top: 24px; border-radius: 8px; background: var(--blue); color: #fff; font: 600 1rem var(--font); text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 6px 14px rgba(37,99,235,.25); }
+.btn:hover { background: #1d4ed8; }
+.btn[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
+.e5 .note { margin-top: 24px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px; font-size: .9rem; }
+@media (max-width: 620px) { .e5 { padding: 32px 20px; } }
+
+/* E6 */
+section.dark { background: radial-gradient(ellipse at top, #24304a, #141b2d 70%); color: #cbd5e1; }
+section.dark .title h2 { color: #fff; margin-top: 18px; }
+section.dark .title p { color: #cbd5e1; }
+.tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+.tabs button { font: 600 .95rem var(--font); padding: 10px 24px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #e2e8f0; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.fiche { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 20px 40px rgba(0,0,0,.3); }
+.fiche .fh { background: var(--blue); color: #fff; padding: 18px 22px; display: flex; gap: 14px; align-items: center; }
+.fiche .fh .ico { background: rgba(255,255,255,.16); color: #fff; }
+.fiche .fh h3 { color: #fff; font-size: 1.15rem; }
+.fiche .fh p { color: #dbeafe; font-size: .85rem; }
+.fiche .fb { padding: 28px; color: var(--text); }
+.fiche .fb h4 { color: var(--fg); margin: 0 0 10px; font-size: 1rem; }
+.fiche .fb .sec + .sec { margin-top: 22px; }
+.tbl { overflow-x: auto; margin-top: 8px; }
+.tbl table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+.tbl th { background: var(--bg); color: var(--fg); }
+.placeholder { border: 2px dashed var(--line); border-radius: 10px; padding: 26px; text-align: center; color: var(--muted); margin-top: 22px; }
+
+/* Compétences */
+.ccard { padding: 26px; display: flex; flex-direction: column; }
+.ccard h3 { display: flex; align-items: center; gap: 12px; font-size: 1.1rem; margin-bottom: 18px; }
+.ccard ul.check { flex: 1; }
+.ccard li.more { display: none; }
+.ccard.open li.more { display: flex; }
+.more-btn { margin-top: 18px; align-self: flex-start; background: none; border: 0; padding: 0; color: var(--blue); font: 600 .9rem var(--font); cursor: pointer; }
+.stats { margin-top: 40px; }
+.stat { text-align: center; padding: 28px 18px; }
+.stat b { display: block; font-size: 2.6rem; font-weight: 800; color: var(--sky); line-height: 1; font-variant-numeric: tabular-nums; }
+.stat strong { display: block; color: var(--fg); margin-top: 10px; }
+.stat span { color: var(--muted); font-size: .9rem; }
+
+/* CV */
+.cv { max-width: 760px; margin: 0 auto; padding: 40px; text-align: center; }
+.cv .big { width: 80px; height: 80px; border-radius: 16px; background: var(--slate-800); color: #fff; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+.cv .big svg { width: 36px; height: 36px; }
+.cv .note { margin-top: 22px; background: var(--bg); border-radius: 10px; padding: 14px; font-size: .9rem; color: var(--muted); }
+
+/* Veille */
+.v-intro { padding: 34px; }
+.v-intro h3 { font-size: 1.35rem; margin-bottom: 14px; }
+.v-intro p + p { margin-top: 12px; }
+.v3 { margin-top: 22px; }
+.v3 .card { padding: 24px; text-align: center; }
+.v3 .ico { margin-bottom: 14px; }
+.v3 h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.v3 p { color: var(--muted); font-size: .93rem; }
+.timeline { margin-top: 30px; padding: 30px; }
+.timeline h3 { font-size: 1.2rem; margin-bottom: 20px; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+.step { border-radius: 12px; background: var(--bg); padding: 18px; text-align: center; }
+.step.now { background: var(--sky-soft); }
+.step .d { font-size: .82rem; color: var(--muted); }
+.step .n { font-size: 2rem; font-weight: 800; color: var(--fg); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.step.now .n { color: #0284c7; }
+.step .n small { font-size: .9rem; font-weight: 500; color: var(--muted); }
+@media (max-width: 720px) { .steps { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.method { margin-top: 30px; padding: 30px; }
+.method h3 { font-size: 1.2rem; margin-bottom: 20px; }
+.method .grid > div { background: var(--bg); border-radius: 12px; padding: 18px; }
+.method h4 { margin: 0 0 6px; color: var(--fg); font-size: .95rem; }
+.method p { font-size: .92rem; }
+.news { margin-top: 30px; }
+.news .card { padding: 22px; display: flex; flex-direction: column; }
+.news .src { font-size: .8rem; color: var(--muted); margin-bottom: 8px; }
+.news h4 { margin: 0 0 8px; color: var(--fg); font-size: 1rem; line-height: 1.35; }
+.news p { font-size: .9rem; color: var(--muted); flex: 1; }
+.news a { margin-top: 14px; font-weight: 600; font-size: .9rem; text-decoration: none; }
+.v-note { margin-top: 26px; text-align: center; color: var(--muted); font-size: .9rem; }
+
+/* Photos / Doc */
+.lock { max-width: 520px; margin: 0 auto; padding: 44px 32px; text-align: center; }
+.lock .ico { width: 64px; height: 64px; border-radius: 50%; margin-bottom: 18px; }
+.lock .ico svg { width: 28px; height: 28px; }
+.lock h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.lock p { color: var(--muted); }
+.doc { padding: 26px; display: flex; flex-direction: column; }
+.doc .badge { align-self: flex-start; font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; background: var(--blue-soft); color: var(--blue); margin-bottom: 14px; }
+.doc h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.doc p { color: var(--muted); font-size: .93rem; flex: 1; }
+.doc .btn { align-self: flex-start; margin-top: 18px; }
+
+/* Contact */
+form.contact { max-width: 720px; margin: 0 auto; padding: 36px; display: grid; gap: 18px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } form.contact { padding: 24px; } }
+form.contact label { display: grid; gap: 8px; font-weight: 600; font-size: .9rem; color: var(--fg); }
+form.contact input, form.contact textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: var(--fg); width: 100%; }
+form.contact input:focus, form.contact textarea:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 3px rgba(14,165,233,.2); }
+form.contact textarea { min-height: 140px; resize: vertical; }
+form.contact .btn { width: 100%; justify-content: center; margin-top: 4px; }
+.form-msg { text-align: center; font-size: .92rem; color: var(--blue); min-height: 1.4em; }
+
+/* Bilan */
+.bilan .card { padding: 28px; text-align: center; }
+.bilan .ico { width: 56px; height: 56px; border-radius: 14px; margin-bottom: 16px; }
+.bilan h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.bilan p { color: var(--muted); }
+.learn { margin-top: 30px; padding: 32px; }
+.learn h3 { font-size: 1.2rem; margin-bottom: 18px; }
+.goal { margin-top: 30px; border-radius: 16px; padding: 40px; text-align: center; background: linear-gradient(135deg, #2a3446, #111a2c); color: #e2e8f0; }
+.goal h3 { color: #fff; font-size: 1.5rem; margin-bottom: 12px; }
+.goal .open { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font-weight: 600; font-size: .9rem; }
+.goal .open::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+
+footer { background: var(--slate-900); color: var(--slate-400); text-align: center; padding-block: 34px; font-size: .9rem; }
+footer p + p { margin-top: 6px; color: #cbd5e1; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2 19h20"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M9 7v13M15 7v13"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-8 11-9 0 7-5 10-9 11z"/><circle cx="14.5" cy="9.5" r="1.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5l-2 2M4 13a8 8 0 0 0 14 5l2-2"/><path d="M4 4v4h4M20 20v-4h-4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h3M13 13h3M8 17h3M13 17h3"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#accueil">Amine KIROUANI</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><svg class="i"><use href="#i-menu"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Sections du portfolio">
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#presentation">Présentation</a></li>
+        <li><a href="#entreprise">Entreprise</a></li>
+        <li><a href="#missions">Missions</a></li>
+        <li class="drop" id="drop">
+          <button class="drop-btn" id="drop-btn" aria-expanded="false">Épreuves <svg class="i"><use href="#i-chev"/></svg></button>
+          <ul>
+            <li><a href="#e5">Épreuve E5</a></li>
+            <li><a href="#e6">Épreuve E6</a></li>
+          </ul>
+        </li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#veille">Veille Techno</a></li>
+        <li><a href="#photos">Photos</a></li>
+        <li><a href="#documentation">Documentation</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ACCUEIL -->
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <h1>Amine KIROUANI</h1>
+    <p class="role">Technicien Systèmes et Réseaux</p>
+    <p class="sub">BTS SIO - Option SISR</p>
+    <div class="btns">
+      <a class="b1" href="#missions">Production &amp; Déploiements</a>
+      <a class="b2" href="#competences">Infrastructures &amp; Réseaux</a>
+      <a class="b3" href="#veille">Cybersécurité</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRÉSENTATION -->
+<section class="block" id="presentation">
+  <div class="wrap">
+    <div class="title">
+      <div class="avatar" aria-hidden="true">AK</div>
+      <p class="p-name">Amine <span>KIROUANI</span></p>
+      <span class="pill">Étudiant BTS SIO · Option SISR</span>
+      <h2 style="margin-top:22px">Présentation Personnelle</h2>
+      <div class="bar"></div>
+      <p class="p-sub">Futur ingénieur production &amp; infrastructure</p>
+    </div>
+    <div class="grid g4">
+      <div class="card idc"><span class="ico"><svg class="i"><use href="#i-user"/></svg></span><p class="lab">Identité</p><p class="val">Amine KIROUANI</p></div>
+      <div class="card idc"><span class="ico"><svg class="i"><use href="#i-cal"/></svg></span><p class="lab">Âge</p><p class="val">20 ans<small>Né le 12 novembre 2006</small></p></div>
+      <div class="card idc"><span class="ico"><svg class="i"><use href="#i-cap"/></svg></span><p class="lab">Formation</p><p class="val">BTS SIO, option SISR<small>Solutions d'Infrastructure, Systèmes et Réseaux</small></p></div>
+      <div class="card idc"><span class="ico"><svg class="i"><use href="#i-target"/></svg></span><p class="lab">Objectif</p><p class="val">Ingénieur Production &amp; Infrastructure<small>Responsable d'une équipe de production IT</small></p></div>
+    </div>
+    <div class="card about">
+      <h3><span class="ico"><svg class="i"><use href="#i-user"/></svg></span>À propos de moi</h3>
+      <p>Passionné par l'informatique, j'ai choisi la filière SISR pour développer mes compétences en réseaux, systèmes, sécurité et infrastructures.</p>
+      <p>En alternance chez BNP Paribas, je travaille sur la production informatique : je déploie des applications, je traite des incidents et je participe à la gestion des changements. Dans une banque, chaque intervention en production compte, ce qui m'a appris la rigueur et le respect des procédures.</p>
+      <p>Je suis curieux, organisé et motivé. J'aime résoudre des problèmes techniques et contribuer à des services stables et sécurisés.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ENTREPRISE -->
+<section class="block white" id="entreprise">
+  <div class="wrap">
+    <div class="title"><h2>L'Entreprise</h2></div>
+    <div class="dark-card slate">
+      <h3><span class="ico"><svg class="i"><use href="#i-building"/></svg></span>BNP Paribas</h3>
+      <p class="lead">Groupe bancaire international, l'un des leaders européens des services bancaires et financiers</p>
+      <div class="grid g3 inner">
+        <div class="tile"><p class="h"><svg class="i"><use href="#i-pin"/></svg>Localisation</p><p>Paris (75)</p></div>
+        <div class="tile"><p class="h"><svg class="i"><use href="#i-users"/></svg>Effectif</p><p>~178 000 collaborateurs<small>Présent dans plus de 60 pays</small></p></div>
+        <div class="tile"><p class="h"><svg class="i"><use href="#i-building"/></svg>Secteur</p><p>Banque &amp; services financiers</p></div>
+        <div class="tile"><p class="h"><svg class="i"><use href="#i-laptop"/></svg>Mon équipe</p><p>FPM21<small>Équipe de production applicative</small></p></div>
+        <div class="tile"><p class="h"><svg class="i"><use href="#i-user"/></svg>Tutrice</p><p>Sabina<small>Équipe FPM21</small></p></div>
+        <div class="tile"><p class="h"><svg class="i"><use href="#i-users"/></svg>Clients IT</p><p>Métiers internes du groupe</p></div>
+      </div>
+    </div>
+    <div class="ctx">
+      <h3>Contexte</h3>
+      <p>BNP Paribas fait tourner un très grand nombre d'applications qui doivent rester disponibles en permanence. Chaque intervention en production suit un processus strict inspiré d'ITIL, avec validation, traçabilité et retour arrière prévu. Le secteur bancaire est très réglementé : la sécurité et la conformité passent avant tout.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MON POSTE -->
+<section class="block" id="poste">
+  <div class="wrap">
+    <div class="title"><h2>Mon Poste</h2></div>
+    <div class="dark-card navy">
+      <h3><span class="ico"><svg class="i"><use href="#i-bag"/></svg></span>Technicien Production &amp; Exploitation</h3>
+      <div class="grid g3 inner">
+        <div class="tile"><p class="h"><svg class="i"><use href="#i-clock"/></svg>Horaires</p><p>Horaires de bureau<small>Selon le planning de l'équipe</small></p></div>
+        <div class="tile"><p class="h"><svg class="i"><use href="#i-cal"/></svg>Rythme</p><p>2 jours entreprise / 2 jours école<small>Le 5e jour alterne une semaine sur deux</small></p></div>
+        <div class="tile"><p class="h"><svg class="i"><use href="#i-laptop"/></svg>Travail</p><p>En équipe avec FPM21<small>De plus en plus autonome</small></p></div>
+      </div>
+    </div>
+    <div class="card mat">
+      <h3><svg class="i"><use href="#i-wrench"/></svg>Matériel Utilisé</h3>
+      <div class="grid g3">
+        <div class="chip">PC professionnel BNP Paribas</div>
+        <div class="chip">Accès et habilitations BNP</div>
+        <div class="chip">Outils internes BNP</div>
+        <div class="chip">Outil de gestion des tickets (ITSM)</div>
+        <div class="chip">Outils de déploiement et de supervision</div>
+        <div class="chip">Teams / Outlook</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSIONS -->
+<section class="block white" id="missions">
+  <div class="wrap">
+    <div class="title"><h2>Missions Réalisées</h2><p>Durant mon alternance chez BNP Paribas</p></div>
+    <div class="grid g3">
+      <div class="card mcard">
+        <div class="mh"><span class="ico"><svg class="i"><use href="#i-rocket"/></svg></span><h3>Déploiement en production</h3></div>
+        <div class="mb"><ul class="check">
+          <li>Préparation des mises en production d'une application</li>
+          <li>Vérification des prérequis et des livrables</li>
+          <li>Déploiement en respectant la procédure</li>
+          <li>Tests de bon fonctionnement après la mise en production</li>
+          <li>Plan de retour arrière prévu en cas de problème</li>
+        </ul></div>
+      </div>
+      <div class="card mcard">
+        <div class="mh"><span class="ico"><svg class="i"><use href="#i-alert"/></svg></span><h3>Gestion des incidents</h3></div>
+        <div class="mb"><ul class="check">
+          <li>Prise en charge et qualification des tickets</li>
+          <li>Diagnostic : logs, état des services, connectivité</li>
+          <li>Rétablissement du service ou escalade</li>
+          <li>Suivi et communication avec les utilisateurs</li>
+          <li>Clôture et documentation de la résolution</li>
+        </ul></div>
+      </div>
+      <div class="card mcard">
+        <div class="mh"><span class="ico"><svg class="i"><use href="#i-refresh"/></svg></span><h3>Changes &amp; problèmes</h3></div>
+        <div class="mb"><ul class="check">
+          <li>Rédaction et suivi des demandes de changement</li>
+          <li>Planification et validation des interventions</li>
+          <li>Analyse des incidents récurrents</li>
+          <li>Recherche de la cause racine</li>
+          <li>Suivi des actions correctives</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="card mcard" style="margin-top:22px">
+      <div class="mh"><span class="ico"><svg class="i"><use href="#i-shield"/></svg></span><div><h3>Projet Principal</h3><p>Projets PACT et gestion des certificats des applications</p></div></div>
+      <div class="mb">
+        <ul class="check cols">
+          <li>Inventaire des certificats SSL/TLS utilisés par les applications</li>
+          <li>Vérification après installation : chaîne de confiance, date, nom de domaine</li>
+          <li>Suivi des dates d'expiration pour anticiper les renouvellements</li>
+          <li>Passage des changes associés à chaque renouvellement</li>
+          <li>Génération des demandes de certificat (CSR) et suivi de la demande</li>
+          <li>Suivi de l'avancement des projets PACT et reporting à l'équipe</li>
+          <li>Installation des nouveaux certificats sur les serveurs</li>
+          <li>Rédaction de procédures pour les prochaines campagnes</li>
+        </ul>
+        <p class="info"><svg class="i"><use href="#i-lock"/></svg>Pour des raisons de confidentialité bancaire, aucune donnée interne n'est publiée sur ce portfolio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- E5 -->
+<section class="block" id="e5">
+  <div class="wrap">
+    <div class="title"><span class="pill blue">Épreuve E5</span><h2 style="margin-top:18px">Épreuve E5</h2><p>Analyse et publication de services informatiques</p></div>
+    <div class="e5">
+      <span class="big"><svg class="i"><use href="#i-sheet"/></svg></span>
+      <h3>Tableau Google Sheets</h3>
+      <p>Cliquez sur le bouton ci-dessous pour accéder au document relatif à l'épreuve E5</p>
+      <a class="btn" href="#e5" aria-disabled="true"><svg class="i"><use href="#i-sheet"/></svg>Accéder au Google Sheets<svg class="i" style="width:16px;height:16px"><use href="#i-ext"/></svg></a>
+      <p class="note"><b>Contenu :</b> tableau interactif et mise à jour du contenu relatif à l'épreuve E5 (lien à ajouter)</p>
+    </div>
+  </div>
+</section>
+
+<!-- E6 -->
+<section class="block dark" id="e6">
+  <div class="wrap">
+    <div class="title"><span class="pill blue">Épreuve E6</span><h2>Réalisations Professionnelles</h2><p>Administration des systèmes et des réseaux · Option SISR</p></div>
+    <div class="tabs" role="tablist" aria-label="Catégories de réalisations">
+      <button role="tab" id="tab-reseau" aria-selected="true" aria-controls="panel-reseau">Réseau</button>
+      <button role="tab" id="tab-systeme" aria-selected="false" aria-controls="panel-systeme">Système</button>
+    </div>
+    <div id="panel-reseau" role="tabpanel" aria-labelledby="tab-reseau">
+      <div class="fiche">
+        <div class="fh"><span class="ico"><svg class="i"><use href="#i-net"/></svg></span><div><h3>Fiche Réseau : VLAN, NAT/PAT, Routage Inter-VLAN</h3><p>Réalisation N°1 · BTS SIO SISR · Session 2027</p></div></div>
+        <div class="fb">
+          <div class="sec">
+            <h4>Description</h4>
+            <p>Mise en place d'une infrastructure réseau sur matériel Cisco pour segmenter le réseau interne en deux VLAN : un VLAN administration / serveurs et un VLAN utilisateurs. Le switch gère les VLAN et un trunk 802.1Q vers le routeur, configuré en router-on-a-stick pour le routage inter-VLAN. Un service DHCP distribue les adresses aux postes et le NAT/PAT donne l'accès à Internet.</p>
+          </div>
+          <div class="sec">
+            <h4>Compétences travaillées</h4>
+            <ul class="check">
+              <li>Concevoir une solution d'infrastructure réseau</li>
+              <li>Installer, tester et déployer une solution d'infrastructure réseau</li>
+              <li>Exploiter, dépanner et superviser une solution d'infrastructure réseau</li>
+            </ul>
+          </div>
+          <div class="sec">
+            <h4>Plan d'adressage</h4>
+            <div class="tbl"><table>
+              <thead><tr><th>Réseau</th><th>Adresse réseau</th><th>Masque</th><th>Passerelle</th><th>Rôle</th></tr></thead>
+              <tbody>
+                <tr><td>WAN (FAI)</td><td>203.0.113.0</td><td>255.255.255.252</td><td>203.0.113.1</td><td>Accès Internet</td></tr>
+                <tr><td>VLAN 10</td><td>10.10.10.0</td><td>255.255.255.248</td><td>10.10.10.1</td><td>Administration / serveurs</td></tr>
+                <tr><td>VLAN 20</td><td>10.10.20.0</td><td>255.255.255.248</td><td>10.10.20.1</td><td>Postes utilisateurs</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <div class="placeholder">Ma fiche descriptive (annexe E6 en PDF) sera ajoutée ici.</div>
+        </div>
+      </div>
+    </div>
+    <div id="panel-systeme" role="tabpanel" aria-labelledby="tab-systeme" hidden>
+      <div class="fiche">
+        <div class="fh"><span class="ico"><svg class="i"><use href="#i-server"/></svg></span><div><h3>Fiche Système</h3><p>Réalisation N°2 · BTS SIO SISR · Session 2027</p></div></div>
+        <div class="fb"><div class="placeholder" style="margin-top:0">Fiche en cours de rédaction.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section class="block white" id="competences">
+  <div class="wrap">
+    <div class="title"><h2>Compétences SISR</h2><p>Développées pendant mon alternance</p></div>
+    <div class="grid g3">
+      <div class="card ccard">
+        <h3><span class="ico"><svg class="i"><use href="#i-rocket"/></svg></span>Production &amp; ITIL</h3>
+        <ul class="check">
+          <li>Gestion des incidents</li>
+          <li>Gestion des changements</li>
+          <li>Mises en production</li>
+          <li class="more">Gestion des problèmes</li>
+          <li class="more">Respect des procédures et traçabilité</li>
+          <li class="more">Communication en situation d'incident</li>
+        </ul>
+        <button class="more-btn" type="button" aria-expanded="false">Voir plus</button>
+      </div>
+      <div class="card ccard">
+        <h3><span class="ico"><svg class="i"><use href="#i-net"/></svg></span>Réseaux &amp; Infrastructure</h3>
+        <ul class="check">
+          <li>Configuration VLANs</li>
+          <li>Plan d'adressage IP</li>
+          <li>Switches &amp; routeurs</li>
+          <li class="more">Routage inter-VLAN</li>
+          <li class="more">NAT/PAT et DHCP</li>
+          <li class="more">Diagnostic réseau : ping, traceroute, DNS</li>
+        </ul>
+        <button class="more-btn" type="button" aria-expanded="false">Voir plus</button>
+      </div>
+      <div class="card ccard">
+        <h3><span class="ico"><svg class="i"><use href="#i-shield"/></svg></span>Systèmes &amp; Sécurité</h3>
+        <ul class="check">
+          <li>Certificats SSL/TLS</li>
+          <li>Administration Windows</li>
+          <li>Analyse de logs</li>
+          <li class="more">Notions d'administration Linux</li>
+          <li class="more">Gestion des droits et habilitations</li>
+          <li class="more">Supervision des services</li>
+        </ul>
+        <button class="more-btn" type="button" aria-expanded="false">Voir plus</button>
+      </div>
+    </div>
+    <div class="grid g3 stats">
+      <div class="card stat"><b>2–3</b><strong>jours / semaine</strong><span>en alternance</span></div>
+      <div class="card stat"><b>1</b><strong>projet majeur</strong><span>gestion des certificats</span></div>
+      <div class="card stat"><b>3</b><strong>processus ITIL</strong><span>incidents, changes, problèmes</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CV -->
+<section class="block" id="cv">
+  <div class="wrap">
+    <div class="title"><h2>Curriculum Vitae</h2><p>Amine KIROUANI · Technicien Systèmes &amp; Réseaux</p></div>
+    <div class="card cv">
+      <span class="big"><svg class="i"><use href="#i-file"/></svg></span>
+      <h3 style="font-size:1.3rem">Mon CV</h3>
+      <p style="color:var(--muted);margin-top:8px">Bientôt disponible</p>
+      <span class="btn" aria-disabled="true"><svg class="i"><use href="#i-down"/></svg>Télécharger le CV</span>
+      <p class="note"><b>Document officiel :</b> ce CV est intégré au portfolio dans le cadre du BTS SIO SISR. Il présente mon parcours, mes compétences et mon expérience professionnelle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VEILLE -->
+<section class="block white" id="veille">
+  <div class="wrap">
+    <div class="title"><span class="pill blue">Veille technologique</span><h2 style="margin-top:18px">Les certificats TLS à durée courte</h2></div>
+    <div class="card v-intro">
+      <h3>Présentation du sujet</h3>
+      <p>Les certificats TLS sécurisent les échanges entre un navigateur et un serveur (le cadenas HTTPS). En avril 2025, le CA/Browser Forum, qui réunit les autorités de certification et les éditeurs de navigateurs, a voté la réduction progressive de leur durée de vie maximale : de 398 jours à 47 jours d'ici 2029.</p>
+      <p>Pour une entreprise qui gère des milliers de certificats, comme une banque, renouveler à la main devient impossible. Il faut automatiser, avec le protocole ACME et des outils de gestion du cycle de vie. Ce sujet est directement lié à ma mission sur les certificats chez BNP Paribas.</p>
+    </div>
+    <div class="grid g3 v3">
+      <div class="card"><span class="ico"><svg class="i"><use href="#i-alert"/></svg></span><h3>Disponibilité</h3><p>Un certificat expiré bloque l'accès à l'application. Plus les renouvellements sont fréquents, plus le risque d'oubli augmente.</p></div>
+      <div class="card"><span class="ico"><svg class="i"><use href="#i-refresh"/></svg></span><h3>Automatisation</h3><p>Le protocole ACME permet de demander, renouveler et installer les certificats sans intervention manuelle.</p></div>
+      <div class="card"><span class="ico"><svg class="i"><use href="#i-shield"/></svg></span><h3>Sécurité</h3><p>Un certificat court limite la durée pendant laquelle une clé compromise peut être utilisée.</p></div>
+    </div>
+    <div class="card timeline">
+      <h3>Durée de vie maximale d'un certificat TLS public</h3>
+      <div class="steps">
+        <div class="step"><p class="d">Avant mars 2026</p><p class="n">398 <small>jours</small></p></div>
+        <div class="step now"><p class="d">Depuis le 15 mars 2026</p><p class="n">200 <small>jours</small></p></div>
+        <div class="step"><p class="d">15 mars 2027</p><p class="n">100 <small>jours</small></p></div>
+        <div class="step"><p class="d">15 mars 2029</p><p class="n">47 <small>jours</small></p></div>
+      </div>
+    </div>
+    <div class="card method">
+      <h3>Méthodologie de veille</h3>
+      <div class="grid g4">
+        <div><h4>Outil utilisé</h4><p>Feedly, un agrégateur de flux RSS qui centralise mes sources au même endroit.</p></div>
+        <div><h4>Sources suivies</h4><p>CA/Browser Forum, CERT-FR et ANSSI, blog Let's Encrypt, sites d'actualité IT.</p></div>
+        <div><h4>Fréquence</h4><p>Consultation hebdomadaire des articles pour rester à jour.</p></div>
+        <div><h4>Méthode</h4><p>Sélection des articles pertinents, lecture critique, synthèse et archivage.</p></div>
+      </div>
+    </div>
+    <div class="grid g3 news">
+      <div class="card"><p class="src">CA/Browser Forum · Avril 2025</p><h4>Vote du ballot SC-081 sur la durée des certificats</h4><p>Le calendrier de réduction jusqu'à 47 jours est adopté par les autorités de certification et les navigateurs.</p><a href="https://cabforum.org/" target="_blank" rel="noopener">Lire l'article →</a></div>
+      <div class="card"><p class="src">Let's Encrypt</p><h4>Le renouvellement automatique avec ACME</h4><p>Comment le protocole ACME permet de renouveler les certificats sans intervention humaine.</p><a href="https://letsencrypt.org/docs/" target="_blank" rel="noopener">Lire l'article →</a></div>
+      <div class="card"><p class="src">CERT-FR · ANSSI</p><h4>Recommandations de sécurité TLS</h4><p>Les bonnes pratiques de l'ANSSI pour configurer TLS et gérer ses certificats.</p><a href="https://cyber.gouv.fr/" target="_blank" rel="noopener">Lire l'article →</a></div>
+    </div>
+    <p class="v-note"><b>Note :</b> cette veille technologique est réalisée dans le cadre du BTS SIO SISR pour suivre l'évolution de la gestion des certificats.</p>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section class="block" id="photos">
+  <div class="wrap">
+    <div class="title"><h2>Galerie Photos</h2><p>Mes missions en images</p></div>
+    <div class="card lock">
+      <span class="ico"><svg class="i"><use href="#i-camera"/></svg></span>
+      <h3>Bientôt disponible</h3>
+      <p>Les photos seront ajoutées dans le respect des règles de confidentialité de l'entreprise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DOCUMENTATION -->
+<section class="block white" id="documentation">
+  <div class="wrap">
+    <div class="title"><h2>Documentation</h2><p>Ressources techniques et documents de référence</p></div>
+    <div class="grid g2">
+      <div class="card doc">
+        <span class="badge">PDF · à venir</span>
+        <h3>Procédure de renouvellement d'un certificat SSL/TLS</h3>
+        <p>De la génération de la demande (CSR) à la vérification après installation sur le serveur.</p>
+        <span class="btn" aria-disabled="true"><svg class="i"><use href="#i-down"/></svg>Télécharger</span>
+      </div>
+      <div class="card doc">
+        <span class="badge">PDF · à venir</span>
+        <h3>Fiche réseau : VLAN, NAT/PAT, routage inter-VLAN</h3>
+        <p>Documentation complète de la réalisation N°1 : schéma, plan d'adressage, configurations et tests.</p>
+        <span class="btn" aria-disabled="true"><svg class="i"><use href="#i-down"/></svg>Télécharger</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="title"><h2>Contact</h2><p>Vous avez une question ou souhaitez me contacter ? Remplissez le formulaire ci-dessous.</p></div>
+    <form class="card contact" id="contact-form" novalidate>
+      <div class="row2">
+        <label for="f-prenom">Prénom<input id="f-prenom" name="prenom" autocomplete="given-name" required></label>
+        <label for="f-nom">Nom<input id="f-nom" name="nom" autocomplete="family-name" required></label>
+      </div>
+      <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-message">Message<textarea id="f-message" name="message" required></textarea></label>
+      <button class="btn" type="submit">Envoyer le message</button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- BILAN -->
+<section class="block white" id="bilan">
+  <div class="wrap">
+    <div class="title"><h2>Bilan de l'Alternance</h2></div>
+    <div class="grid g3 bilan">
+      <div class="card"><span class="ico"><svg class="i"><use href="#i-award"/></svg></span><h3>Expérience Réelle</h3><p>Acquisition d'une expérience concrète dans la production d'un grand groupe bancaire</p></div>
+      <div class="card"><span class="ico"><svg class="i"><use href="#i-target"/></svg></span><h3>Projet Complet</h3><p>Gestion des certificats et suivi des projets PACT</p></div>
+      <div class="card"><span class="ico"><svg class="i"><use href="#i-trend"/></svg></span><h3>Montée en Compétences</h3><p>Développement de l'autonomie et du professionnalisme</p></div>
+    </div>
+    <div class="card learn">
+      <h3>Cette alternance m'a permis de :</h3>
+      <ul class="check">
+        <li>Acquérir une expérience réelle en production et en exploitation informatique</li>
+        <li>Appliquer au quotidien les processus ITIL : incidents, changes, problèmes</li>
+        <li>Gagner en autonomie, en rigueur et en confiance</li>
+        <li>Confirmer mon intérêt pour l'infrastructure, la sécurité et l'automatisation</li>
+      </ul>
+    </div>
+    <div class="goal">
+      <h3>Objectif Professionnel</h3>
+      <p>Je souhaite continuer dans la production et l'infrastructure, me spécialiser dans le cloud et l'automatisation, et devenir ingénieur production puis responsable d'une équipe d'exploitation.</p>
+      <span class="open">Ouvert aux opportunités</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Portfolio présentant mon expérience en alternance · BTS SIO SISR</p>
+    <p>Amine KIROUANI · 2026</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Menu mobile
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  burger.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); drop.classList.remove('open'); }
+  });
+
+  // Menu déroulant Épreuves
+  var drop = document.getElementById('drop');
+  var dropBtn = document.getElementById('drop-btn');
+  dropBtn.addEventListener('click', function () {
+    var open = drop.classList.toggle('open');
+    dropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function (e) { if (!drop.contains(e.target)) drop.classList.remove('open'); });
+
+  // Onglets E6
+  var tabs = document.querySelectorAll('[role="tab"]');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+
+  // Voir plus
+  document.querySelectorAll('.more-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var c = b.closest('.ccard');
+      var open = c.classList.toggle('open');
+      b.textContent = open ? 'Voir moins' : 'Voir plus';
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // Boutons pas encore actifs
+  document.querySelectorAll('[aria-disabled="true"]').forEach(function (el) {
+    el.addEventListener('click', function (e) { e.preventDefault(); });
+  });
+
+  // Formulaire (pas encore relié à une boîte mail)
+  var form = document.getElementById('contact-form');
+  var msg = document.getElementById('form-msg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var missing = Array.prototype.some.call(form.elements, function (el) { return el.required && !el.value.trim(); });
+    if (missing) { msg.textContent = 'Remplissez tous les champs avant d\'envoyer.'; return; }
+    if (!form.elements.email.checkValidity()) { msg.textContent = 'L\'adresse email n\'est pas valide.'; return; }
+    msg.textContent = 'Merci ! Le formulaire n\'est pas encore relié à une boîte mail : le message n\'a pas été envoyé.';
+  });
+
+  // Lien actif dans le menu
+  var links = document.querySelectorAll('nav.menu a');
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && map[en.target.id]) {
+          links.forEach(function (a) { a.classList.remove('active'); });
+          map[en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
