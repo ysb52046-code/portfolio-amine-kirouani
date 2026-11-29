@@ -399,7 +399,7 @@ th.diag .d-bot { position: absolute; bottom: 14px; left: 12px; max-width: 70%; }
 .doc-preview { display: block; max-width: 520px; margin: 0 auto; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(79,70,229,.16); transition: transform .25s; }
 .doc-preview:hover { transform: scale(1.02); }
 .doc-preview img { display: block; width: 100%; height: auto; }
-.reco { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: start; }
+.reco { display: grid; grid-template-columns: minmax(0, 560px); justify-content: center; gap: 24px; }
 @media (max-width: 860px) { .reco { grid-template-columns: 1fr; } }
 .reco-text { padding: 36px; position: relative; display: grid; gap: 14px; }
 .reco-text:hover, .reco-doc:hover, .cv:hover { transform: none; }
@@ -411,7 +411,7 @@ th.diag .d-bot { position: absolute; bottom: 14px; left: 12px; max-width: 70%; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags span { font-size: .8rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: linear-gradient(90deg, #cffafe, #e0e7ff); color: #4338ca; }
 .reco-doc { padding: 24px; text-align: center; }
-.reco-doc .doc-preview { max-width: 360px; }
+.reco-doc .doc-preview { max-width: 480px; }
 @media (prefers-reduced-motion: reduce) {
   .bg-anim span, .hero, .hero h1, .avatar, .goal, section.dark, header.top::after { animation: none !important; }
 }
@@ -725,17 +725,6 @@ th.diag .d-bot { position: absolute; bottom: 14px; left: 12px; max-width: 70%; }
   <div class="wrap">
     <div class="title"><h2>Lettre de recommandation</h2><p>Stage chez Imagine Optic · du 27 janvier au 14 février 2025</p></div>
     <div class="reco">
-      <div class="card reco-text">
-        <span class="quote" aria-hidden="true">“</span>
-        <p>Durant ces trois semaines, Amine a réalisé un travail remarquable sur l'analyse de la productivité de notre entreprise. Son travail a été directement utilisé par la direction de production pour optimiser nos processus.</p>
-        <p>Amine a fait preuve d'un excellent esprit d'analyse et d'une grande rigueur dans la collecte et le traitement des données. Son autonomie et son engagement ont été des atouts indéniables dans la réussite de sa mission.</p>
-        <p><b>C'est donc avec enthousiasme que je recommande vivement Amine Kirouani pour toute opportunité professionnelle.</b></p>
-        <div class="author">
-          <span class="ico"><svg class="i"><use href="#i-user"/></svg></span>
-          <div><b>Soukaina CHAKIR</b><small>Docteure en optronique · Cheffe de projet en production · Imagine Optic</small></div>
-        </div>
-        <div class="tags"><span>Esprit d'analyse</span><span>Rigueur</span><span>Autonomie</span><span>Intégration rapide</span></div>
-      </div>
       <div class="card reco-doc">
         <a class="doc-preview" href="recommandation-imagine-optic.jpeg" target="_blank" rel="noopener"><img src="recommandation-imagine-optic.jpeg" alt="Lettre de recommandation signée, Imagine Optic" loading="lazy"></a>
         <a class="btn" href="recommandation-imagine-optic.jpeg" target="_blank" rel="noopener" download><svg class="i"><use href="#i-file"/></svg>Voir la lettre signée</a>
