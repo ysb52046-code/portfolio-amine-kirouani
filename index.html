@@ -618,14 +618,28 @@ nav.menu > ul { gap: 0; }
         </ul></div>
       </div>
       <div class="card mcard">
-        <div class="mh"><span class="ico"><svg class="i"><use href="#i-shield"/></svg></span><h3>Projets PACT &amp; certificats</h3></div>
+        <div class="mh"><span class="ico"><svg class="i"><use href="#i-shield"/></svg></span><h3>Gestion des certificats</h3></div>
         <div class="mb"><ul class="check">
           <li>Inventaire des certificats SSL/TLS des applications</li>
           <li>Suivi des dates d'expiration et renouvellements</li>
           <li>Demandes de certificat (CSR) et installation</li>
-          <li>Suivi de l'avancement des projets PACT</li>
+          <li>Vérification après installation</li>
           <li>Rédaction de procédures</li>
         </ul></div>
+      </div>
+    </div>
+    <div class="card mcard" style="margin-top:22px">
+      <div class="mh"><span class="ico"><svg class="i"><use href="#i-sheet"/></svg></span><div><h3>Les PACT (Production Act)</h3><p>Le dossier de validation avant la mise en service d'une application</p></div></div>
+      <div class="mb">
+        <p style="margin-bottom:16px">Le PACT est un ensemble de critères à remplir avant la mise en service d'une application. Il permet de vérifier qu'elle respecte bien les standards du groupe BNP Paribas, et de rassembler au même endroit toutes les informations qui la concernent.</p>
+        <ul class="check cols">
+          <li>Vérification des critères et des standards du groupe</li>
+          <li>Recensement des informations de l'application : URL, environnements, serveurs</li>
+          <li>Identification des équipes et des personnes qui travaillent sur l'application</li>
+          <li>Suivi des critères manquants avec les équipes concernées</li>
+          <li>Mise à jour du dossier jusqu'à sa validation</li>
+          <li>Feu vert pour la mise en production une fois le PACT complet</li>
+        </ul>
       </div>
     </div>
     <div class="card mcard" style="margin-top:22px">
@@ -636,6 +650,7 @@ nav.menu > ul { gap: 0; }
           <li>Déploiement sur les environnements de test, puis en production</li>
           <li>Analyse du dossier d'installation et des prérequis techniques : serveurs, flux réseau, comptes de service, certificats</li>
           <li>Tests de bon fonctionnement après la mise en production, avec l'équipe projet</li>
+          <li>Remplissage et validation du PACT de Napoléon avant sa mise en service</li>
           <li>Rédaction et passage du change (CHG) avant l'intervention</li>
           <li>Plan de retour arrière préparé en cas de problème</li>
           <li>Coordination avec les équipes projet, développement et infrastructure</li>
