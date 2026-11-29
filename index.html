@@ -634,48 +634,7 @@ th.diag .d-bot { position: absolute; bottom: 14px; left: 12px; max-width: 70%; }
 <!-- E6 -->
 <section class="block dark" id="e6">
   <div class="wrap">
-    <div class="title"><span class="pill blue">Épreuve E6</span><h2>Réalisations Professionnelles</h2><p>Administration des systèmes et des réseaux · Option SISR</p></div>
-    <div class="tabs" role="tablist" aria-label="Catégories de réalisations">
-      <button role="tab" id="tab-reseau" aria-selected="true" aria-controls="panel-reseau">Réseau</button>
-      <button role="tab" id="tab-systeme" aria-selected="false" aria-controls="panel-systeme">Système</button>
-    </div>
-    <div id="panel-reseau" role="tabpanel" aria-labelledby="tab-reseau">
-      <div class="fiche">
-        <div class="fh"><span class="ico"><svg class="i"><use href="#i-net"/></svg></span><div><h3>Fiche Réseau : VLAN, NAT/PAT, Routage Inter-VLAN</h3><p>Réalisation N°1 · BTS SIO SISR · Session 2027</p></div></div>
-        <div class="fb">
-          <div class="sec">
-            <h4>Description</h4>
-            <p>Mise en place d'une infrastructure réseau sur matériel Cisco pour segmenter le réseau interne en deux VLAN : un VLAN administration / serveurs et un VLAN utilisateurs. Le switch gère les VLAN et un trunk 802.1Q vers le routeur, configuré en router-on-a-stick pour le routage inter-VLAN. Un service DHCP distribue les adresses aux postes et le NAT/PAT donne l'accès à Internet.</p>
-          </div>
-          <div class="sec">
-            <h4>Compétences travaillées</h4>
-            <ul class="check">
-              <li>Concevoir une solution d'infrastructure réseau</li>
-              <li>Installer, tester et déployer une solution d'infrastructure réseau</li>
-              <li>Exploiter, dépanner et superviser une solution d'infrastructure réseau</li>
-            </ul>
-          </div>
-          <div class="sec">
-            <h4>Plan d'adressage</h4>
-            <div class="tbl"><table>
-              <thead><tr><th>Réseau</th><th>Adresse réseau</th><th>Masque</th><th>Passerelle</th><th>Rôle</th></tr></thead>
-              <tbody>
-                <tr><td>WAN (FAI)</td><td>203.0.113.0</td><td>255.255.255.252</td><td>203.0.113.1</td><td>Accès Internet</td></tr>
-                <tr><td>VLAN 10</td><td>10.10.10.0</td><td>255.255.255.248</td><td>10.10.10.1</td><td>Administration / serveurs</td></tr>
-                <tr><td>VLAN 20</td><td>10.10.20.0</td><td>255.255.255.248</td><td>10.10.20.1</td><td>Postes utilisateurs</td></tr>
-              </tbody>
-            </table></div>
-          </div>
-          <div class="placeholder">Ma fiche descriptive (annexe E6 en PDF) sera ajoutée ici.</div>
-        </div>
-      </div>
-    </div>
-    <div id="panel-systeme" role="tabpanel" aria-labelledby="tab-systeme" hidden>
-      <div class="fiche">
-        <div class="fh"><span class="ico"><svg class="i"><use href="#i-server"/></svg></span><div><h3>Fiche Système</h3><p>Réalisation N°2 · BTS SIO SISR · Session 2027</p></div></div>
-        <div class="fb"><div class="placeholder" style="margin-top:0">Fiche en cours de rédaction.</div></div>
-      </div>
-    </div>
+    <div class="title" style="margin-bottom:0"><span class="pill blue">Épreuve E6</span><h2>Réalisations Professionnelles</h2><p>Administration des systèmes et des réseaux · Option SISR</p></div>
   </div>
 </section>
 
