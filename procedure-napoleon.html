@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procédure de mise en production – Napoléon v1.0 (exemple fictif)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root { color-scheme: light; --fg:#0f172a; --text:#334155; --muted:#64748b; --line:#e2e8f0; --bg:#f1f5f9; --accent:#4f46e5; --accent-soft:#eef2ff; --font:"Inter","Segoe UI",system-ui,sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 var(--font); }
+a { color: var(--accent); }
+.bar { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+.bar .in { max-width: 900px; margin: 0 auto; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bar a, .bar button { font: 600 .9rem var(--font); text-decoration: none; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.bar a { color: var(--fg); border: 1px solid var(--line); background: #fff; }
+.bar button { border: 0; color: #fff; background: linear-gradient(135deg,#2563eb,#7c3aed); }
+.page { max-width: 900px; margin: 28px auto 60px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(15,23,42,.06); padding: 48px 56px; }
+@media (max-width: 700px) { .page { padding: 26px 18px; margin: 12px 8px 40px; } }
+h1, h2, h3 { color: var(--fg); line-height: 1.25; margin: 0; }
+h1 { font-size: 1.7rem; font-weight: 800; }
+h2 { font-size: 1.2rem; margin: 38px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--accent-soft); }
+h3 { font-size: 1rem; margin: 22px 0 6px; }
+p { margin: 0 0 10px; }
+.kicker { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.warn { margin: 18px 0 0; font-size: .88rem; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 10px 14px; }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; margin: 8px 0 12px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #f8fafc; color: var(--fg); font-weight: 600; }
+.tbl { overflow-x: auto; }
+.cart { margin-top: 22px; }
+.cart th { width: 28%; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .85em; background: var(--accent-soft); color: #3730a3; padding: 1px 5px; border-radius: 4px; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: .82rem; line-height: 1.55; margin: 6px 0 10px; }
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+.step { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; break-inside: avoid; }
+.step h3 { margin-top: 0; display: flex; gap: 10px; align-items: baseline; }
+.step h3 span { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .8rem; }
+.meta { font-size: .8rem; color: var(--muted); margin-bottom: 8px; }
+.ok { font-size: .88rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.ko { font-size: .88rem; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+ul, ol { margin: 0 0 10px; padding-left: 22px; }
+li { margin: 3px 0; }
+ul.cb { list-style: none; padding-left: 0; }
+ul.cb li::before { content: "☐ "; color: var(--accent); }
+.mail { background: #f8fafc; border-left: 3px solid var(--accent); padding: 12px 16px; font-size: .9rem; border-radius: 0 8px 8px 0; }
+.sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+.sign div { border: 1px dashed var(--line); border-radius: 8px; padding: 12px; min-height: 90px; font-size: .85rem; }
+@media (max-width: 700px) { .sign { grid-template-columns: 1fr; } }
+footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 40px; }
+@media print {
+  body { background: #fff; }
+  .bar { display: none; }
+  .page { border: 0; box-shadow: none; margin: 0; padding: 0; max-width: none; }
+  h2 { break-after: avoid; }
+  pre { white-space: pre-wrap; }
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a href="index.html#missions">← Retour au portfolio</a>
+  <button type="button" onclick="window.print()">Imprimer / enregistrer en PDF</button>
+</div></div>
+
+<main class="page">
+  <p class="kicker">Procédure d'exploitation</p>
+  <h1>Mise en production de l'application Napoléon v1.0</h1>
+  <p class="warn"><b>Document fictif.</b> Cette procédure a été rédigée pour mon portfolio de BTS SIO, afin de montrer ma démarche. Les noms de serveurs, adresses, comptes, numéros de change et commandes sont inventés. Elle ne contient aucune donnée réelle de BNP Paribas.</p>
+
+  <div class="tbl"><table class="cart">
+    <tr><th>Référence</th><td>PROC-NAPO-MEP-001 (fictive)</td></tr>
+    <tr><th>Version du document</th><td>1.0</td></tr>
+    <tr><th>Application</th><td>Napoléon v1.0.0</td></tr>
+    <tr><th>Rédacteur</th><td>Amine KIROUANI, ingénieur de production ITOPS (alternant)</td></tr>
+    <tr><th>Équipe</th><td>FPM21, production applicative</td></tr>
+    <tr><th>Change associé</th><td>CHG0000000 (fictif)</td></tr>
+    <tr><th>Fenêtre d'intervention</th><td>Jeudi 20h00 – 22h00 (heures non ouvrées)</td></tr>
+    <tr><th>Durée estimée</th><td>1h30 d'intervention + 30 min réservées au retour arrière</td></tr>
+  </table></div>
+
+  <h2>1. Objet et périmètre</h2>
+  <p>Cette procédure décrit, étape par étape, la première mise en production de l'application Napoléon : préparation, déploiement, tests, supervision et clôture. Elle prévoit aussi le retour arrière si un problème survient.</p>
+  <p><b>Périmètre :</b> les deux serveurs applicatifs de production, la configuration de l'application, le certificat TLS et la supervision. La base de données et le répartiteur de charge sont gérés par d'autres équipes, qui interviennent sur demande.</p>
+
+  <h2>2. Environnement technique (fictif)</h2>
+  <div class="tbl"><table>
+    <tr><th>Élément</th><th>Valeur</th></tr>
+    <tr><td>Serveurs applicatifs</td><td><code>srv-napo-app01</code>, <code>srv-napo-app02</code> (Linux)</td></tr>
+    <tr><td>Répartiteur de charge</td><td><code>lb-napo-vip</code></td></tr>
+    <tr><td>Base de données</td><td><code>srv-napo-db01</code> (gérée par l'équipe DBA)</td></tr>
+    <tr><td>URL de l'application</td><td><code>https://napoleon.exemple.local</code></td></tr>
+    <tr><td>Compte de service</td><td><code>svc_napoleon</code></td></tr>
+    <tr><td>Répertoire d'installation</td><td><code>/opt/napoleon</code></td></tr>
+    <tr><td>Logs</td><td><code>/var/log/napoleon/app.log</code></td></tr>
+    <tr><td>Certificat TLS</td><td><code>/etc/ssl/napoleon.crt</code></td></tr>
+  </table></div>
+
+  <h2>3. Rôles et responsabilités</h2>
+  <div class="tbl"><table>
+    <tr><th>Rôle</th><th>Équipe</th><th>Responsabilité</th></tr>
+    <tr><td>Exécutant</td><td>Production FPM21</td><td>Réalise le déploiement en suivant cette procédure</td></tr>
+    <tr><td>Valideur du change</td><td>Change Manager</td><td>Approuve l'intervention en comité de changement (CAB)</td></tr>
+    <tr><td>Équipe projet</td><td>Projet Napoléon</td><td>Fournit le livrable et valide les tests fonctionnels</td></tr>
+    <tr><td>Support infrastructure</td><td>Réseau / Systèmes</td><td>Disponible en cas de problème de flux ou de serveur</td></tr>
+    <tr><td>DBA</td><td>Bases de données</td><td>Exécute les scripts de base de données si nécessaire</td></tr>
+  </table></div>
+
+  <h2>4. Prérequis (à vérifier avant J-1)</h2>
+  <ul class="cb">
+    <li>Change CHG0000000 approuvé en CAB</li>
+    <li>PACT de Napoléon validé : tous les critères sont remplis</li>
+    <li>Livrable <code>napoleon-1.0.0.zip</code> déposé dans le dépôt des livrables, avec son empreinte SHA-256</li>
+    <li>Dossier d'installation reçu et relu</li>
+    <li>Flux réseau ouverts et testés (HTTPS 443 vers le répartiteur, port applicatif 8443 entre le répartiteur et les serveurs)</li>
+    <li>Compte de service <code>svc_napoleon</code> créé, avec les bons droits</li>
+    <li>Certificat TLS installé et valide plus de 30 jours</li>
+    <li>Sauvegarde du système prise la veille par l'équipe Systèmes</li>
+    <li>Utilisateurs prévenus de l'intervention (voir annexe B)</li>
+    <li>Équipe projet et support infrastructure joignables pendant la fenêtre</li>
+  </ul>
+
+  <h2>5. Planning de l'intervention</h2>
+  <div class="tbl"><table>
+    <tr><th>Heure</th><th>Action</th><th>Qui</th></tr>
+    <tr><td>19h45</td><td>Point de lancement : vérification des prérequis, go / no-go</td><td>Production + Projet</td></tr>
+    <tr><td>20h00</td><td>Contrôles de départ et sauvegarde</td><td>Production</td></tr>
+    <tr><td>20h20</td><td>Déploiement sur <code>srv-napo-app01</code></td><td>Production</td></tr>
+    <tr><td>20h45</td><td>Déploiement sur <code>srv-napo-app02</code></td><td>Production</td></tr>
+    <tr><td>21h05</td><td>Tests techniques puis fonctionnels</td><td>Production + Projet</td></tr>
+    <tr><td>21h30</td><td>Décision : validation ou retour arrière</td><td>Production + Projet</td></tr>
+    <tr><td>21h30 – 22h00</td><td>Supervision, clôture, communication (ou retour arrière)</td><td>Production</td></tr>
+  </table></div>
+
+  <h2>6. Déroulé détaillé</h2>
+
+  <div class="step">
+    <h3><span>1</span>Point de lancement (go / no-go)</h3>
+    <p class="meta">19h45 · 15 min</p>
+    <p>Faire un point rapide avec l'équipe projet. On vérifie la liste des prérequis (section 4). Si un seul point bloquant n'est pas rempli, on ne lance pas l'intervention : on reporte le change.</p>
+    <p class="ok"><b>Résultat attendu :</b> décision « GO » notée dans le change.</p>
+  </div>
+
+  <div class="step">
+    <h3><span>2</span>Connexion et contrôles de départ</h3>
+    <p class="meta">20h00 · 10 min · sur les deux serveurs</p>
+    <p>Se connecter avec son compte nominatif, puis passer sur le compte de service.</p>
+<pre><code>ssh a.kirouani@srv-napo-app01
+sudo -iu svc_napoleon
+
+# Espace disque disponible (au moins 2 Go libres)
+df -h /opt/napoleon
+
+# Le service n'est pas encore démarré (première installation)
+systemctl status napoleon
+
+# Date d'expiration du certificat
+openssl x509 -in /etc/ssl/napoleon.crt -noout -enddate
+
+# Le serveur joint bien la base de données
+nc -zv srv-napo-db01 5432</code></pre>
+    <p class="ok"><b>Résultat attendu :</b> assez d'espace disque, certificat valide, connexion à la base OK.</p>
+    <p class="ko"><b>Si ça échoue :</b> contacter l'équipe concernée (Systèmes ou Réseau). Si le problème n'est pas réglé avant 20h20, arrêter et reporter le change.</p>
+  </div>
+
+  <div class="step">
+    <h3><span>3</span>Vérification du livrable</h3>
+    <p class="meta">20h10 · 5 min</p>
+    <p>Copier le livrable sur le serveur et vérifier qu'il n'a pas été modifié en comparant son empreinte avec celle fournie par l'équipe projet.</p>
+<pre><code>cp /depot/napoleon/napoleon-1.0.0.zip /tmp/
+sha256sum /tmp/napoleon-1.0.0.zip</code></pre>
+    <p class="ok"><b>Résultat attendu :</b> l'empreinte est identique à celle du dossier d'installation.</p>
+    <p class="ko"><b>Si les empreintes diffèrent :</b> ne pas installer. Prévenir l'équipe projet et reporter.</p>
+  </div>
+
+  <div class="step">
+    <h3><span>4</span>Sauvegarde de l'existant</h3>
+    <p class="meta">20h15 · 5 min</p>
+    <p>Même pour une première installation, on sauvegarde le répertoire et la configuration. C'est ce qui permettra le retour arrière.</p>
+<pre><code>tar -czf /backup/napoleon_avant_v1_$(date +%Y%m%d_%H%M).tar.gz /opt/napoleon /etc/napoleon
+ls -lh /backup/ | tail -n 1</code></pre>
+    <p class="ok"><b>Résultat attendu :</b> l'archive est créée et n'est pas vide.</p>
+  </div>
+
+  <div class="step">
+    <h3><span>5</span>Déploiement sur le premier serveur</h3>
+    <p class="meta">20h20 · 25 min · srv-napo-app01</p>
+    <p>Retirer le serveur du répartiteur de charge (demande à l'équipe Réseau), installer l'application, appliquer la configuration de production puis démarrer le service.</p>
+<pre><code># Installation
+unzip -o /tmp/napoleon-1.0.0.zip -d /opt/napoleon
+cp /opt/napoleon/conf/application-prod.yml /etc/napoleon/application.yml
+chown -R svc_napoleon: /opt/napoleon /etc/napoleon
+
+# Démarrage
+sudo systemctl enable --now napoleon
+systemctl status napoleon
+
+# Vérification locale
+curl -sk https://localhost:8443/health</code></pre>
+    <p class="ok"><b>Résultat attendu :</b> le service est « active (running) » et la page de santé répond <code>{"status":"UP"}</code>.</p>
+    <p class="ko"><b>Si ça échoue :</b> lire les logs (<code>tail -n 100 /var/log/napoleon/app.log</code>). Si l'erreur n'est pas comprise en 15 min, passer au retour arrière (section 8).</p>
+  </div>
+
+  <div class="step">
+    <h3><span>6</span>Déploiement sur le second serveur</h3>
+    <p class="meta">20h45 · 20 min · srv-napo-app02</p>
+    <p>Refaire les étapes 2 à 5 sur <code>srv-napo-app02</code>. Ensuite, demander à l'équipe Réseau de remettre les deux serveurs dans le répartiteur de charge.</p>
+    <p class="ok"><b>Résultat attendu :</b> les deux serveurs sont « UP » dans le répartiteur de charge.</p>
+  </div>
+
+  <div class="step">
+    <h3><span>7</span>Tests techniques</h3>
+    <p class="meta">21h05 · 10 min</p>
+<pre><code># Accès par l'URL publique, à travers le répartiteur
+curl -I https://napoleon.exemple.local/health
+
+# Le certificat présenté est le bon
+echo | openssl s_client -connect napoleon.exemple.local:443 2&gt;/dev/null | openssl x509 -noout -subject -enddate
+
+# Aucune erreur dans les logs
+grep -i "error" /var/log/napoleon/app.log | tail -n 20</code></pre>
+    <p class="ok"><b>Résultat attendu :</b> réponse HTTP 200, certificat correct, pas d'erreur bloquante dans les logs.</p>
+  </div>
+
+  <div class="step">
+    <h3><span>8</span>Tests fonctionnels avec l'équipe projet</h3>
+    <p class="meta">21h15 · 15 min</p>
+    <p>L'équipe projet se connecte et teste un parcours complet : connexion, consultation, création d'un élément de test puis suppression.</p>
+    <p class="ok"><b>Résultat attendu :</b> l'équipe projet confirme par écrit (Teams ou mail) que l'application fonctionne.</p>
+    <p class="ko"><b>Si un test bloquant échoue :</b> décision de retour arrière à 21h30 au plus tard.</p>
+  </div>
+
+  <div class="step">
+    <h3><span>9</span>Mise en supervision</h3>
+    <p class="meta">21h30 · 15 min</p>
+    <p>Ajouter les sondes dans l'outil de supervision, puis vérifier qu'elles passent au vert.</p>
+    <ul>
+      <li>Sonde « service » : processus <code>napoleon</code> actif sur les deux serveurs</li>
+      <li>Sonde « URL » : <code>/health</code> répond en moins de 2 secondes</li>
+      <li>Sonde « certificat » : alerte 30 jours avant l'expiration</li>
+      <li>Sonde « disque » : alerte si <code>/opt/napoleon</code> dépasse 85 %</li>
+    </ul>
+    <p class="ok"><b>Résultat attendu :</b> toutes les sondes sont vertes, et une alerte de test arrive bien à l'équipe.</p>
+  </div>
+
+  <div class="step">
+    <h3><span>10</span>Clôture</h3>
+    <p class="meta">21h45 · 15 min</p>
+    <ul>
+      <li>Mettre à jour le change : résultat « Réussi », heure de fin, remarques</li>
+      <li>Supprimer le livrable copié dans <code>/tmp</code></li>
+      <li>Compléter la documentation d'exploitation (démarrage, arrêt, logs, contacts)</li>
+      <li>Envoyer le mail de fin d'intervention (annexe B)</li>
+      <li>Surveiller l'application de près les premiers jours et suivre les incidents éventuels</li>
+    </ul>
+  </div>
+
+  <h2>7. Critères de réussite</h2>
+  <ul>
+    <li>L'application répond sur son URL, à travers les deux serveurs</li>
+    <li>Les tests fonctionnels sont validés par l'équipe projet</li>
+    <li>La supervision est en place et au vert</li>
+    <li>L'intervention est terminée dans la fenêtre prévue</li>
+  </ul>
+
+  <h2>8. Plan de retour arrière</h2>
+  <p><b>Quand le déclencher :</b> en cas de test bloquant en échec, d'erreur non comprise après 15 minutes, ou s'il ne reste pas assez de temps dans la fenêtre. La décision est prise avec l'équipe projet, au plus tard à 21h30.</p>
+<pre><code># 1. Arrêter le service sur les deux serveurs
+sudo systemctl disable --now napoleon
+
+# 2. Restaurer la sauvegarde prise à l'étape 4
+rm -rf /opt/napoleon/* /etc/napoleon/*
+tar -xzf /backup/napoleon_avant_v1_AAAAMMJJ_HHMM.tar.gz -C /
+
+# 3. Vérifier que l'état initial est revenu
+ls -l /opt/napoleon
+systemctl status napoleon</code></pre>
+  <ul>
+    <li>Demander à l'équipe Réseau de retirer les serveurs du répartiteur de charge</li>
+    <li>Mettre à jour le change : résultat « Échec – retour arrière effectué », avec la cause</li>
+    <li>Prévenir les utilisateurs et l'équipe projet</li>
+    <li>Ouvrir un ticket de problème pour analyser la cause avant de reprogrammer</li>
+  </ul>
+
+  <h2>Annexe A – Contacts pendant l'intervention (fictifs)</h2>
+  <div class="tbl"><table>
+    <tr><th>Équipe</th><th>Canal</th></tr>
+    <tr><td>Production FPM21</td><td>Canal Teams « Napoléon – MEP »</td></tr>
+    <tr><td>Équipe projet Napoléon</td><td>Canal Teams « Napoléon – MEP »</td></tr>
+    <tr><td>Réseau</td><td>Ticket ITSM priorité haute + astreinte</td></tr>
+    <tr><td>Systèmes</td><td>Ticket ITSM priorité haute + astreinte</td></tr>
+    <tr><td>DBA</td><td>Ticket ITSM + astreinte</td></tr>
+  </table></div>
+
+  <h2>Annexe B – Modèles de communication</h2>
+  <h3>Avant l'intervention (J-5)</h3>
+  <div class="mail">
+    <p><b>Objet :</b> [Information] Mise en service de l'application Napoléon – jeudi 20h00</p>
+    <p>Bonjour,</p>
+    <p>La nouvelle application Napoléon sera mise en service jeudi entre 20h00 et 22h00. Aucune action n'est attendue de votre part. Un mail vous confirmera la fin de l'intervention.</p>
+    <p>L'équipe de production</p>
+  </div>
+  <h3>Après l'intervention</h3>
+  <div class="mail">
+    <p><b>Objet :</b> [Terminé] Mise en service de l'application Napoléon</p>
+    <p>Bonjour,</p>
+    <p>L'intervention est terminée avec succès. L'application Napoléon est disponible à l'adresse habituelle. En cas de problème, merci d'ouvrir un ticket auprès du support.</p>
+    <p>L'équipe de production</p>
+  </div>
+
+  <h2>Annexe C – Validation</h2>
+  <div class="sign">
+    <div><b>Rédigé par</b><br>Amine KIROUANI<br>Production FPM21</div>
+    <div><b>Vérifié par</b><br>Responsable d'équipe</div>
+    <div><b>Approuvé par</b><br>Change Manager</div>
+  </div>
+
+  <h2>Historique du document</h2>
+  <div class="tbl"><table>
+    <tr><th>Version</th><th>Date</th><th>Auteur</th><th>Modification</th></tr>
+    <tr><td>1.0</td><td>Décembre 2026</td><td>A. KIROUANI</td><td>Création du document</td></tr>
+  </table></div>
+
+  <footer>Document fictif réalisé dans le cadre du BTS SIO SISR · INGETIS Paris · Portfolio d'Amine KIROUANI</footer>
+</main>
+</body>
+</html>
