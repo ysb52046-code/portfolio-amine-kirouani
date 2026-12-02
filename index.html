@@ -422,6 +422,40 @@ nav.menu > ul { gap: 0; }
 @media (min-width: 1081px) and (max-width: 1220px) {
   nav.menu a, nav.menu .drop-btn { padding: 8px 5px; font-size: .78rem; }
 }
+/* Procédure fictive */
+.proc { margin-top: 24px; border: 1px solid #c7d2fe; border-radius: 12px; padding: 24px; background: linear-gradient(135deg, #f8fafc, #eef2ff); }
+.proc h4 { margin: 0 0 10px; color: var(--fg); font-size: 1.05rem; display: flex; gap: 10px; align-items: center; }
+.proc-warn { font-size: .85rem; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 12px; margin-bottom: 16px !important; }
+.proc-meta { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 18px; }
+.proc-meta > div { background: #fff; border-radius: 8px; padding: 10px 12px; min-width: 0; overflow-wrap: anywhere; }
+.proc-meta .lab { display: block; }
+.proc-meta b { color: var(--fg); font-weight: 600; font-size: .9rem; }
+@media (max-width: 800px) { .proc-meta { grid-template-columns: 1fr 1fr; } }
+ol.proc-steps { margin: 0; padding-left: 22px; display: grid; gap: 14px; }
+ol.proc-steps li::marker { font-weight: 700; color: #4f46e5; }
+ol.proc-steps b { color: var(--fg); }
+ol.proc-steps p { font-size: .93rem; margin-top: 2px; }
+.proc pre { margin: 8px 0 0; background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+.proc code { font-family: ui-monospace, Consolas, monospace; }
+.proc p code { background: #e0e7ff; color: #3730a3; padding: 1px 5px; border-radius: 4px; font-size: .85em; }
+.proc-rb { margin-top: 16px; font-size: .92rem; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 10px 12px; }
+
+/* Galerie */
+.photo { margin: 0; overflow: hidden; }
+.photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--bg); }
+.photo figcaption { padding: 12px 16px; font-size: .9rem; color: var(--muted); }
+.photo.missing img { display: none; }
+.photo.missing::before { content: "Photo à ajouter"; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; border-bottom: 2px dashed var(--line); color: var(--slate-400); font-size: .9rem; }
+
+/* Objectif détaillé */
+.goal-steps { margin-top: 28px; text-align: left; }
+.goal-steps > div { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 20px; min-width: 0; }
+.goal-steps .when { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #a5f3fc; }
+.goal-steps h4 { margin: 6px 0 8px; color: #fff; font-size: 1.05rem; }
+.goal-steps p { font-size: .92rem; color: #e2e8f0; }
+.goal-skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+.goal-skills span { font-size: .82rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; }
+
 @media (prefers-reduced-motion: reduce) {
   .bg-anim span, .hero, .hero h1, .avatar, .goal, section.dark, header.top::after { animation: none !important; }
 }
@@ -470,6 +504,7 @@ nav.menu > ul { gap: 0; }
       <ul>
         <li><a href="#accueil">Accueil</a></li>
         <li><a href="#presentation">Présentation</a></li>
+        <li><a href="#ecole">École</a></li>
         <li><a href="#entreprise">Entreprise</a></li>
         <li><a href="#missions">Missions</a></li>
         <li class="drop" id="drop">
@@ -481,7 +516,6 @@ nav.menu > ul { gap: 0; }
         </li>
         <li><a href="#competences">Compétences</a></li>
         <li><a href="#cv">CV</a></li>
-        <li><a href="#recommandation">Recommandation</a></li>
         <li><a href="#veille">Veille Techno</a></li>
         <li><a href="#photos">Photos</a></li>
         <li><a href="#documentation">Documentation</a></li>
@@ -533,8 +567,37 @@ nav.menu > ul { gap: 0; }
   </div>
 </section>
 
+<!-- ÉCOLE -->
+<section class="block white" id="ecole">
+  <div class="wrap">
+    <div class="title"><h2>Mon École</h2><p>Ma formation en alternance</p></div>
+    <div class="dark-card slate">
+      <h3><span class="ico"><svg class="i"><use href="#i-cap"/></svg></span>BTS SIO · Option SISR</h3>
+      <p class="lead">BTS Services Informatiques aux Organisations (SIO), option SISR : Solutions d'Infrastructure, Systèmes et Réseaux</p>
+      <div class="grid g3 inner">
+        <div class="tile"><p class="h"><svg class="i"><use href="#i-server"/></svg>Spécialité</p><p>Option SISR<small>Infrastructures, systèmes et réseaux</small></p></div>
+        <div class="tile"><p class="h"><svg class="i"><use href="#i-cal"/></svg>Durée</p><p>2 ans<small>Diplôme de niveau Bac+2</small></p></div>
+        <div class="tile"><p class="h"><svg class="i"><use href="#i-clock"/></svg>Rythme</p><p>Alternance école / entreprise<small>2 jours école, 2 jours chez BNP Paribas</small></p></div>
+      </div>
+    </div>
+    <div class="grid g3 v3">
+      <div class="card"><span class="ico"><svg class="i"><use href="#i-net"/></svg></span><h3>Réseaux</h3><p>Conception et configuration de réseaux : VLAN, routage, NAT/PAT, DHCP, DNS, sur Cisco Packet Tracer et en salle de TP.</p></div>
+      <div class="card"><span class="ico"><svg class="i"><use href="#i-server"/></svg></span><h3>Systèmes</h3><p>Administration de serveurs Windows Server et Linux : Active Directory, GPO, services réseau, virtualisation.</p></div>
+      <div class="card"><span class="ico"><svg class="i"><use href="#i-shield"/></svg></span><h3>Cybersécurité</h3><p>Sécurisation des accès, gestion des droits, sauvegardes, pare-feu et bonnes pratiques de sécurité.</p></div>
+    </div>
+    <div class="card learn">
+      <h3>Les épreuves professionnelles du BTS SIO</h3>
+      <ul class="check">
+        <li>E5 : support et mise à disposition de services informatiques</li>
+        <li>E6 : administration des systèmes et des réseaux (option SISR)</li>
+        <li>Enseignements généraux : culture générale, anglais, mathématiques, culture économique, juridique et managériale</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- ENTREPRISE -->
-<section class="block white" id="entreprise">
+<section class="block" id="entreprise">
   <div class="wrap">
     <div class="title"><h2>L'Entreprise</h2></div>
     <div class="dark-card slate">
@@ -656,6 +719,31 @@ nav.menu > ul { gap: 0; }
           <li>Coordination avec les équipes projet, développement et infrastructure</li>
           <li>Mise en place de la supervision, documentation d'exploitation et suivi des premiers incidents après le démarrage</li>
         </ul>
+        <div class="proc">
+          <h4><svg class="i"><use href="#i-file"/></svg>Exemple de procédure : mise en production de Napoléon v1.0</h4>
+          <p class="proc-warn">Procédure fictive, rédigée pour illustrer ma démarche. Les noms de serveurs, chemins, numéros et commandes sont inventés : aucune donnée réelle de BNP Paribas.</p>
+          <div class="proc-meta">
+            <div><span class="lab">Change</span><b>CHG0000000 (fictif)</b></div>
+            <div><span class="lab">Fenêtre</span><b>Jeudi 20h00 – 22h00</b></div>
+            <div><span class="lab">Serveurs</span><b>srv-napo-app01 / app02</b></div>
+            <div><span class="lab">Durée estimée</span><b>1h30 + 30 min de retour arrière</b></div>
+          </div>
+          <ol class="proc-steps">
+            <li><b>Avant l'intervention (J-5)</b><p>Vérifier que le change est approuvé et que le PACT est validé. Récupérer le livrable <code>napoleon-1.0.0.zip</code> et comparer son empreinte SHA-256 avec celle fournie par l'équipe de développement. Prévenir les utilisateurs de l'indisponibilité.</p></li>
+            <li><b>Contrôles de départ</b><p>Se connecter aux serveurs, vérifier l'espace disque, l'état du service et la date d'expiration du certificat TLS.</p><pre><code>df -h /opt/napoleon
+systemctl status napoleon
+openssl x509 -in /etc/ssl/napoleon.crt -noout -enddate</code></pre></li>
+            <li><b>Sauvegarde</b><p>Arrêter l'application, puis sauvegarder la version en place et sa configuration pour pouvoir revenir en arrière.</p><pre><code>systemctl stop napoleon
+tar -czf /backup/napoleon_avant_v1.tar.gz /opt/napoleon</code></pre></li>
+            <li><b>Déploiement</b><p>Copier le nouveau livrable, appliquer la configuration de production et redémarrer le service sur le premier serveur, puis sur le second.</p><pre><code>unzip -o napoleon-1.0.0.zip -d /opt/napoleon
+systemctl start napoleon</code></pre></li>
+            <li><b>Tests de bon fonctionnement</b><p>Vérifier que la page de santé répond, lire les logs, puis faire valider l'accès par l'équipe projet sur un parcours utilisateur.</p><pre><code>curl -I https://napoleon.exemple.local/health
+tail -n 50 /var/log/napoleon/app.log</code></pre></li>
+            <li><b>Supervision</b><p>Ajouter les sondes de supervision (service, URL, certificat) et vérifier que les alertes remontent bien.</p></li>
+            <li><b>Clôture</b><p>Mettre à jour le change avec le résultat, compléter la documentation d'exploitation et informer les utilisateurs du retour du service.</p></li>
+          </ol>
+          <p class="proc-rb"><b>Retour arrière :</b> si un test échoue et que le problème ne peut pas être corrigé dans la fenêtre, arrêter le service, restaurer la sauvegarde de l'étape 3, redémarrer, retester, puis noter l'échec dans le change.</p>
+        </div>
         <p class="info"><svg class="i"><use href="#i-lock"/></svg>Pour des raisons de confidentialité bancaire, aucune donnée interne n'est publiée sur ce portfolio.</p>
       </div>
     </div>
@@ -745,19 +833,6 @@ nav.menu > ul { gap: 0; }
   </div>
 </section>
 
-<!-- RECOMMANDATION -->
-<section class="block white" id="recommandation">
-  <div class="wrap">
-    <div class="title"><h2>Lettre de recommandation</h2><p>Stage chez Imagine Optic · du 27 janvier au 14 février 2025</p></div>
-    <div class="reco">
-      <div class="card reco-doc">
-        <a class="doc-preview" href="recommandation-imagine-optic.jpeg" target="_blank" rel="noopener"><img src="recommandation-imagine-optic.jpeg" alt="Lettre de recommandation signée, Imagine Optic" width="1155" height="1735" loading="lazy"></a>
-        <a class="btn" href="recommandation-imagine-optic.jpeg" target="_blank" rel="noopener" download><svg class="i"><use href="#i-file"/></svg>Voir la lettre signée</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- VEILLE -->
 <section class="block white" id="veille">
   <div class="wrap">
@@ -802,12 +877,16 @@ nav.menu > ul { gap: 0; }
 <!-- PHOTOS -->
 <section class="block" id="photos">
   <div class="wrap">
-    <div class="title"><h2>Galerie Photos</h2><p>Mes missions en images</p></div>
-    <div class="card lock">
-      <span class="ico"><svg class="i"><use href="#i-camera"/></svg></span>
-      <h3>Bientôt disponible</h3>
-      <p>Les photos seront ajoutées dans le respect des règles de confidentialité de l'entreprise.</p>
+    <div class="title"><h2>Galerie Photos</h2><p>Mon alternance chez BNP Paribas en images</p></div>
+    <div class="grid g3">
+      <figure class="card photo"><img src="photos/bnp-1.jpg" alt="Les locaux de BNP Paribas à Montreuil" loading="lazy"><figcaption>Les locaux de BNP Paribas à Montreuil</figcaption></figure>
+      <figure class="card photo"><img src="photos/bnp-2.jpg" alt="Mon poste de travail" loading="lazy"><figcaption>Mon poste de travail</figcaption></figure>
+      <figure class="card photo"><img src="photos/bnp-3.jpg" alt="L'espace de l'équipe FPM21" loading="lazy"><figcaption>L'espace de l'équipe FPM21</figcaption></figure>
+      <figure class="card photo"><img src="photos/bnp-4.jpg" alt="Le bâtiment" loading="lazy"><figcaption>Le bâtiment</figcaption></figure>
+      <figure class="card photo"><img src="photos/bnp-5.jpg" alt="Les espaces communs" loading="lazy"><figcaption>Les espaces communs</figcaption></figure>
+      <figure class="card photo"><img src="photos/bnp-6.jpg" alt="Un moment en équipe" loading="lazy"><figcaption>Un moment en équipe</figcaption></figure>
     </div>
+    <p class="v-note">Photos prises dans le respect des règles de confidentialité de l'entreprise : aucun écran ni document interne visible.</p>
   </div>
 </section>
 
@@ -870,6 +949,14 @@ nav.menu > ul { gap: 0; }
     <div class="goal">
       <h3>Objectif Professionnel</h3>
       <p>Je souhaite continuer dans la production et l'infrastructure, me spécialiser dans le cloud et l'automatisation, et devenir ingénieur production puis responsable d'une équipe d'exploitation.</p>
+      <div class="grid g3 goal-steps">
+        <div><span class="when">Court terme · 2027</span><h4>Obtenir mon BTS SIO SISR</h4><p>Valider mes épreuves E5 et E6 et devenir autonome sur les mises en production chez BNP Paribas.</p></div>
+        <div><span class="when">Moyen terme · 2027 – 2030</span><h4>Poursuivre en Bac+3 puis Bac+5</h4><p>Bachelor puis Mastère en alternance, orientés infrastructure, cloud et DevOps. Certifications visées : ITIL 4 Foundation, Azure Administrator (AZ-104), AWS Solutions Architect.</p></div>
+        <div><span class="when">Long terme</span><h4>Encadrer une équipe de production</h4><p>Devenir ingénieur de production confirmé, puis responsable d'une équipe d'exploitation, garant de la disponibilité et de la sécurité des applications.</p></div>
+      </div>
+      <div class="goal-skills">
+        <span>Cloud (Azure, AWS)</span><span>Automatisation (Ansible, scripts)</span><span>Conteneurs (Docker, Kubernetes)</span><span>CI/CD</span><span>Supervision</span><span>Management d'équipe</span>
+      </div>
       <span class="open">Ouvert aux opportunités</span>
     </div>
   </div>
@@ -925,6 +1012,12 @@ nav.menu > ul { gap: 0; }
       b.textContent = open ? 'Voir moins' : 'Voir plus';
       b.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+  });
+
+  // Galerie : emplacement vide tant que la photo n'est pas ajoutée
+  document.querySelectorAll('.photo img').forEach(function (img) {
+    function miss() { img.closest('.photo').classList.add('missing'); }
+    if (img.complete && !img.naturalWidth) miss(); else img.addEventListener('error', miss);
   });
 
   // Boutons pas encore actifs
